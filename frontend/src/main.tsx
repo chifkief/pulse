@@ -29,6 +29,7 @@ const Notifications = lazy(() =>
 const Settings = lazy(() =>
   import('./pages/Settings').then((module) => ({ default: module.Settings })),
 )
+const Admin = lazy(() => import('./pages/Admin').then((module) => ({ default: module.Admin })))
 
 const client = new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 5000 } } })
 function App() {
@@ -51,6 +52,7 @@ function App() {
           <Route path="incidents" element={<Incidents />} />
           <Route path="notifications" element={<Notifications />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="admin" element={<Admin />} />
         </Route>
         <Route
           path="*"

@@ -90,6 +90,11 @@ export function Settings() {
         <section className="panel settings-section">
           <h2>{t('profile')}</h2>
           <p>{t('profileHint')}</p>
+          <p>
+            <small>
+              ID: <code>{user?.id}</code>
+            </small>
+          </p>
           <form
             className="form"
             onSubmit={(event) => {

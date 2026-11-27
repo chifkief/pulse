@@ -1,4 +1,4 @@
-export type User = { id: string; name: string; email: string }
+export type User = { id: string; name: string; email: string; is_admin?: boolean }
 export type Status = 'UP' | 'DOWN' | 'PAUSED' | 'PENDING'
 export type Check = {
   id: string

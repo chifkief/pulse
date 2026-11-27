@@ -7,6 +7,7 @@ class PublicUser(BaseModel):
     id: str
     name: str
     email: str
+    is_admin: bool = False
 
 
 class AuthResponse(BaseModel):

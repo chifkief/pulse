@@ -13,6 +13,7 @@ x-backend: &backend
     TELEGRAM_BOT_NAME: ${TELEGRAM_BOT_NAME:-}
     TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
     GITHUB_URL: ${GITHUB_URL:-}
+    ADMIN_USER_ID: ${ADMIN_USER_ID:-}
   restart: unless-stopped
 
 services:

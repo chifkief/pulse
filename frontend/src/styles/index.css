@@ -2457,3 +2457,38 @@ td {
     font-size: 13px;
   }
 }
+/* Owner workspace */
+.admin-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.admin-summary > p {
+  width: 100%;
+}
+.admin-table {
+  overflow-x: auto;
+}
+.admin-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  max-width: 400px;
+  overflow-wrap: anywhere;
+}
+.admin-pager {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+.admin-confirm {
+  margin-top: 24px;
+  max-width: 480px;
+}

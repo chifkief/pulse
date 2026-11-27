@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app.api import activity, auth, monitors
+from app.api import activity, admin, auth, monitors
 from app.core.config import settings
 from app.core.db import engine
 from app.core.frontend import FrontendFiles
@@ -25,6 +25,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(monitors.router)
 app.include_router(activity.router)
+app.include_router(admin.router)
 app.add_middleware(
     TrustedHostMiddleware,
     allowed_hosts=[

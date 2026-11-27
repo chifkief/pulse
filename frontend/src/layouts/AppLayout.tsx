@@ -8,6 +8,7 @@ import {
   Menu,
   Moon,
   Settings,
+  ShieldCheck,
   Sun,
   X,
 } from 'lucide-react'
@@ -21,7 +22,7 @@ import { ErrorBox, Logo, Skeleton } from '../components/ui'
 
 export function AppLayout() {
   const { user, loading, error, refresh, logout } = useAuth(),
-    { t } = useI18n(),
+    { t, locale } = useI18n(),
     { theme, toggle } = useTheme()
   const [menu, setMenu] = useState(false),
     [logoutError, setLogoutError] = useState<unknown>(null)
@@ -72,6 +73,12 @@ export function AppLayout() {
           </div>
         </div>
         <nav aria-label={t('workspace')}>
+          {user.is_admin && (
+            <NavLink to="/app/admin" onClick={() => setMenu(false)}>
+              <ShieldCheck size={18} />
+              {locale === 'ru' ? 'Управление' : 'Administration'}
+            </NavLink>
+          )}
           {links.map(([path, key, Icon]) => (
             <NavLink key={path} to={path} end={path === '/app'} onClick={() => setMenu(false)}>
               <Icon size={18} />

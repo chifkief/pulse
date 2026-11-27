@@ -1,4 +1,5 @@
 from functools import lru_cache
+from uuid import UUID
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -21,6 +22,12 @@ class Settings(BaseSettings):
     github_url: str = ""
     frontend_dist: str = ""
     additional_allowed_hosts: list[str] = []
+    admin_user_id: str = ""
+
+    @field_validator("admin_user_id")
+    @classmethod
+    def valid_owner(cls, value):
+        return str(UUID(value)) if value else ""
 
     @field_validator("database_url")
     @classmethod
