@@ -24,7 +24,9 @@ router = APIRouter(prefix="/api/v1", tags=["Authentication"])
 
 def public_user(user):
     return {
-        "id": user.id, "name": user.name, "email": user.email,
+        "id": user.id,
+        "name": user.name,
+        "email": user.email,
         "is_admin": bool(settings().admin_user_id and user.id == settings().admin_user_id),
     }
 

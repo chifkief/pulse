@@ -2,6 +2,10 @@
 
 **Know when things go down.**
 
+[Open the live demo](https://pulse-production-ec4c3de3.up.railway.app) · [Source code](https://github.com/chifkief/pulse) · [Deployment guide](deploy/README.md)
+
+**По-русски:** Pulse следит за доступностью сайтов и API, сохраняет время ответа и историю сбоев. Демо работает на Railway; для начала создайте свой аккаунт и добавьте публичный адрес сайта. Панель владельца доступна только назначенному сервером аккаунту.
+
 Pulse is a self-hosted website and API availability monitor. An independent Python worker performs real HTTP checks, PostgreSQL stores results, and a React workspace shows availability, response time and incident history. This is an AI-assisted portfolio project with executable tests and documented limits, not a production certification.
 
 ![Pulse overview from the running application](docs/screenshots/dashboard.png)
@@ -17,6 +21,7 @@ Pulse is a self-hosted website and API availability monitor. An independent Pyth
 - Check history, incident timeline, notification center and event preferences.
 - Optional Telegram bot linking through a single-use private-chat code and a durable delivery outbox.
 - English/Russian, persistent light/dark themes, keyboard focus, modal focus trapping and mobile navigation.
+- Owner-only administration: service overview, users, monitors, password-confirmed pause/resume and an audit trail. Authority is assigned through the server's `ADMIN_USER_ID`, never through registration or the browser.
 
 The public landing illustration is explicitly labeled as an example. New accounts start empty. No demo credentials or fake monitoring rows are seeded.
 
@@ -48,7 +53,7 @@ docker compose down
 
 `down` preserves the database volume. Back up PostgreSQL with `pg_dump` before upgrades. Do not use `down -v` unless you intend to erase the database.
 
-**Validation limit:** Docker was not installed in the authoring environment. The Docker images and complete Compose launch have not been executed here. PostgreSQL, migrations, API, worker and frontend were run directly on Windows instead. See [DEVELOPMENT_REPORT.md](DEVELOPMENT_REPORT.md).
+**Validation limit:** The cloud web and worker Dockerfiles have been built and deployed on Railway, with PostgreSQL migrations and a real end-to-end HTTP check verified. The complete local Docker Compose launch has not been executed in the authoring environment. See [DEVELOPMENT_REPORT.md](DEVELOPMENT_REPORT.md) for the original local evidence.
 
 ## Local development without Docker
 
@@ -121,6 +126,7 @@ FastAPI and worker read environment variables and optionally `backend/.env`. Com
 | `TELEGRAM_BOT_NAME` | Bot username, without `@` |
 | `TELEGRAM_WEBHOOK_SECRET` | Random webhook authentication secret |
 | `GITHUB_URL` | Optional real repository URL; landing link appears only when configured |
+| `ADMIN_USER_ID` | Immutable UUID of the one owner account; empty disables administration |
 
 Avoid passwords containing unescaped URL special characters in `DATABASE_URL`, or URL-encode the password. Configuration values such as concurrency and retention should be reasonable positive numbers. This version is intended for a small self-hosted installation.
 
@@ -161,7 +167,7 @@ On a computer with existing Chrome, set `PULSE_BROWSER_CHANNEL=chrome` to avoid 
 
 For the stricter real-network lifecycle test, create a separate database, set `DATABASE_URL` to it, then run `python ../scripts/smoke_live.py` from `backend`. It launches and restarts its own API on port 8001 and worker, verifies actual HTTPS success, two deliberate expected-status mismatches, incident recovery, persistence and cascading deletion. It removes its own generated account afterwards. Evidence is saved to `docs/verification/live-smoke.json`.
 
-GitHub Actions runs backend checks on SQLite and PostgreSQL, frontend lint/tests/build and Compose configuration validation. A manually selected browser job can run the real E2E test. The workflow was authored locally and has not been run on GitHub.
+GitHub Actions runs backend checks on SQLite and PostgreSQL, frontend lint/tests/build and Compose configuration validation. A manually selected browser job can run the real E2E test. See the Actions tab for the actual status of each revision.
 
 ## Architecture and learning
 
@@ -169,7 +175,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), the Russian [LEARNING_GUIDE.md](LEARNING
 
 ## Deployment limits
 
-For the prepared private-repository/cloud deployment packaging, see [deploy/README.md](deploy/README.md). Cloud account connections and the actual remote deployment are still required; the files alone do not create a public URL.
+The live demo runs on Railway with separate web, worker and PostgreSQL services; see [deploy/README.md](deploy/README.md). Its availability depends on the hosting account's remaining trial or paid resources. Local verification after the administration update: 76 tests passed on PostgreSQL; 75 passed and one skipped on SQLite; six frontend tests, lint, type checking and production build passed.
 
 The follow-up [security review](SECURITY_AUDIT.md) records reproduced defects, fixes and regression coverage. When upgrading an existing checkout, run `alembic upgrade head` and restart both API and worker; the new probe-spacing column preserves existing data.
 
