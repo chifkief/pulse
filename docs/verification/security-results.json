@@ -1,0 +1,24 @@
+{
+  "date_local": "2026-11-27",
+  "timezone": "Europe/Moscow",
+  "scope": "Own local Pulse application, disposable test databases and owned test accounts",
+  "initial_regression_run_before_fixes": {"passed": 2, "failed": 10, "note": "Multiple cases cover the same defect, not ten independent vulnerabilities."},
+  "final": {
+    "backend_postgresql": {"passed": 64, "failed": 0},
+    "backend_sqlite": {"passed": 63, "skipped": 1, "failed": 0},
+    "frontend": {"passed": 6, "files": 4},
+    "browser_chrome": {"passed": 2, "failed": 0},
+    "ruff": "passed",
+    "eslint": "passed",
+    "typescript": "passed",
+    "production_build": "passed",
+    "postgresql_migration_roundtrip": "passed; no drift",
+    "live_https_incident_recovery_restart": "passed; four real checks with enforced spacing, old API unreachable before replacement; see live-smoke.json",
+    "live_http": {"ready": 200, "frontend": 200, "untrusted_host": 400, "oversized_body": 413},
+    "pip_audit": "No known vulnerabilities found in pinned requirements",
+    "pnpm_audit_production": {"known_vulnerabilities": 0, "dependencies_reported": 125},
+    "pnpm_audit_including_development": {"known_vulnerabilities": 0, "dependencies_reported": 316}
+  },
+  "warning": "Starlette TestClient deprecation warning persists; no current test failures.",
+  "limits": "No external penetration test or production certification. No third-party scanning. Docker and GitHub Actions were not executed; Telegram real delivery was not attempted."
+}

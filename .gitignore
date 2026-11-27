@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.db
+*.db-*
+.env
+!.env.example
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+evidence-private/

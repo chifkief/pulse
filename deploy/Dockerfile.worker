@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app/backend
+COPY backend/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home pulse
+COPY backend/ ./
+RUN chown -R pulse:pulse /app
+USER pulse
+CMD ["python", "-m", "app.monitoring.worker"]

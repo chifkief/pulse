@@ -180,4 +180,3 @@ Password reset through SMTP is not implemented; the UI clearly states that email
 ## License
 
 Original source: [MIT](LICENSE). Dependencies retain their own licenses. The logo and interface SVGs are original; no paid imagery or fabricated customer claims are used.
-

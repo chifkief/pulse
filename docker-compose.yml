@@ -1,0 +1,70 @@
+name: pulse
+x-backend: &backend
+  build: ./backend
+  environment: &environment
+    DATABASE_URL: postgresql+psycopg://pulse:${POSTGRES_PASSWORD:-local-development-change-me}@postgres:5432/pulse
+    APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
+    COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    RETENTION_DAYS: ${RETENTION_DAYS:-90}
+    MAX_MONITORS: ${MAX_MONITORS:-30}
+    CHECK_CONCURRENCY: ${CHECK_CONCURRENCY:-8}
+    FAILURE_THRESHOLD: ${FAILURE_THRESHOLD:-2}
+    TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    TELEGRAM_BOT_NAME: ${TELEGRAM_BOT_NAME:-}
+    TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+    GITHUB_URL: ${GITHUB_URL:-}
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: pulse
+      POSTGRES_USER: pulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-change-me}
+    volumes: [pulse-data:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U pulse -d pulse]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  migrate:
+    <<: *backend
+    command: [alembic, upgrade, head]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+  backend:
+    <<: *backend
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  worker:
+    <<: *backend
+    command: [python, -m, app.monitoring.worker]
+    stop_grace_period: 90s
+    healthcheck:
+      test: [CMD, python, -c, "import pathlib,tempfile,time; p=pathlib.Path(tempfile.gettempdir())/'pulse-worker-heartbeat'; assert p.exists() and time.time()-p.stat().st_mtime<150"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      backend: {condition: service_healthy}
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://127.0.0.1:8080/]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+volumes:
+  pulse-data:

@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-11-26T22:15:42.008834+00:00",
+  "mocked": false,
+  "steps": [
+    "Real HTTPS 200 from example.com saved in database",
+    "Two real mismatched HTTP responses confirmed one incident",
+    "Real recovery closed incident; 2/4 checks = 50% uptime",
+    "Old API port became unreachable before starting replacement processes",
+    "API and worker restarted; session, settings, checks and incident persisted",
+    "Monitor removed; dependent check rows removed by database cascade"
+  ],
+  "first_check": {
+    "id": "3a921a83-c2e3-4eb0-9423-2a8c968ca88a",
+    "checked_at": "2026-11-26T22:15:45.402Z",
+    "success": true,
+    "status_code": 200,
+    "response_ms": 185.0,
+    "error_category": null,
+    "error": null
+  },
+  "incident": {
+    "id": "d682197a-bfa1-4e62-b206-f7ae51cf0759",
+    "monitor_id": "082bbfc1-c546-42bd-b65c-6dd7308265f9",
+    "monitor_name": "Live example.com",
+    "started_at": "2026-11-26T22:16:45.920Z",
+    "resolved_at": "2026-11-26T22:17:16.185Z",
+    "reason": "Expected 503; received 200",
+    "duration_seconds": 30
+  },
+  "passed": true
+}
