@@ -23,6 +23,15 @@ class RequestBoundaryMiddleware:
                 headers["X-Frame-Options"] = "DENY"
                 headers["Referrer-Policy"] = "no-referrer"
                 headers["Cache-Control"] = "no-store"
+                path = scope.get("path", "/")
+                if path not in (
+                    "/",
+                    "/robots.txt",
+                    "/sitemap.xml",
+                    "/og-image.png",
+                    "/favicon.svg",
+                ) and not path.startswith("/assets/"):
+                    headers["X-Robots-Tag"] = "noindex, nofollow, nosnippet"
             await send(message)
 
         async def reject(status, detail):

@@ -10,6 +10,7 @@ import { AppLayout } from './layouts/AppLayout'
 import { Landing } from './pages/Landing'
 import { Auth } from './pages/Auth'
 import './styles/index.css'
+import { updateMetadata } from './seo'
 
 const Dashboard = lazy(() =>
   import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })),
@@ -37,7 +38,9 @@ function App() {
     location = useLocation()
   useEffect(() => {
     document.documentElement.lang = locale
-    document.title = `Pulse — ${location.pathname === '/' ? t('tagline') : t(location.pathname.includes('settings') ? 'settings' : location.pathname.includes('incidents') ? 'incidents' : location.pathname.includes('notifications') ? 'notifications' : location.pathname.includes('monitors') ? 'monitors' : location.pathname.includes('login') ? 'signIn' : location.pathname.includes('register') ? 'createAccount' : 'overview')}`
+    updateMetadata(location.pathname)
+    if (location.pathname.startsWith('/app'))
+      document.title = `Pulse — ${location.pathname.includes('admin') ? (locale === 'ru' ? 'Управление' : 'Administration') : t(location.pathname.includes('settings') ? 'settings' : location.pathname.includes('incidents') ? 'incidents' : location.pathname.includes('notifications') ? 'notifications' : location.pathname.includes('monitors') ? 'monitors' : 'overview')}`
   }, [locale, location.pathname, t])
   return (
     <Suspense fallback={<Skeleton />}>

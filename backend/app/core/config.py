@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     frontend_dist: str = ""
     additional_allowed_hosts: list[str] = []
     admin_user_id: str = ""
+    google_site_verification: str = Field(default="", max_length=256, pattern=r"^[A-Za-z0-9_-]*$")
+    bing_site_verification: str = Field(default="", max_length=256, pattern=r"^[A-Za-z0-9_-]*$")
+    yandex_site_verification: str = Field(default="", max_length=256, pattern=r"^[A-Za-z0-9_-]*$")
 
     @field_validator("admin_user_id")
     @classmethod

@@ -2,6 +2,8 @@
 
 **Know when things go down.**
 
+SEO positioning: **Pulse — Website Uptime & Performance Monitoring**, created by **Phutow**. [Indexing and Google Search Console setup](docs/SEO.md).
+
 [Open the live demo](https://pulse-production-ec4c3de3.up.railway.app) · [Source code](https://github.com/chifkief/pulse) · [Deployment guide](deploy/README.md)
 
 **По-русски:** Pulse следит за доступностью сайтов и API, сохраняет время ответа и историю сбоев. Демо работает на Railway; для начала создайте свой аккаунт и добавьте публичный адрес сайта. Панель владельца доступна только назначенному сервером аккаунту.

@@ -1,4 +1,8 @@
 FROM node:24-alpine AS build
+ARG VITE_SITE_URL=https://pulse-production-ec4c3de3.up.railway.app
+ARG GOOGLE_SITE_VERIFICATION=
+ARG BING_SITE_VERIFICATION=
+ARG YANDEX_SITE_VERIFICATION=
 WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@10.32.1 --activate
 COPY package.json pnpm-lock.yaml ./
